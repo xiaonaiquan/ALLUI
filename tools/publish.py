@@ -67,6 +67,10 @@ def main():
         raise ValueError("Draft verification failed; inspect the draft before publishing")
     if args.publish:
         run([gh, "release", "edit", tag, "--repo", sdk.REPOSITORY, "--draft=false", "--prerelease"])
+        uploaded = json.loads(run([gh, "release", "view", tag, "--repo", sdk.REPOSITORY,
+                                   "--json", "tagName,isDraft,isPrerelease,url"]).stdout)
+        if uploaded["isDraft"] or not uploaded["isPrerelease"] or uploaded["tagName"] != tag:
+            raise ValueError("Public release confirmation failed; inspect the release state")
     print(uploaded["url"])
     print("Published prerelease" if args.publish else "Draft uploaded; review before publishing")
 

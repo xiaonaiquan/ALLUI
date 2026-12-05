@@ -23,18 +23,23 @@ class PublishTest(unittest.TestCase):
             calls = []
             with mock.patch.object(sdk, "ROOT", repo):
                 archive = sdk.pack(source, assets, "v0.1.0-preview.1")
-                uploaded = {"assets": [{"name": path.name, "size": path.stat().st_size}
+                uploaded = {"tagName": "v0.1.0-preview.1", "assets": [{"name": path.name, "size": path.stat().st_size}
                             for path in assets.iterdir()], "isDraft": True,
                             "isPrerelease": True, "url": "https://github.com/xiaonaiquan/ALLUI/releases/test"}
                 if invalid_assets:
                     uploaded["assets"][0]["size"] += 1
+                published = False
                 def run(command):
+                    nonlocal published
                     calls.append(command)
                     value = ""
                     if command[1:3] == ["api", "repos/" + sdk.REPOSITORY]:
                         value = "true"
                     if command[1:3] == ["release", "view"]:
-                        value = json.dumps(uploaded)
+                        value = json.dumps(dict(uploaded, isDraft=not published,
+                            url="https://github.com/xiaonaiquan/ALLUI/releases/tag/v0.1.0-preview.1" if published else uploaded["url"]))
+                    if command[1:3] == ["release", "edit"]:
+                        published = True
                     return SimpleNamespace(stdout=value)
                 arguments = ["publish.py", "--version", "v0.1.0-preview.1", "--assets", str(assets)]
                 if should_publish:
@@ -59,9 +64,11 @@ class PublishTest(unittest.TestCase):
 
     def test_publish_only_after_uploaded_asset_validation(self):
         calls = self.exercise(True)
-        self.assertEqual(calls[-2][1:3], ["release", "view"])
-        self.assertEqual(calls[-1][1:3], ["release", "edit"])
-        self.assertIn("--draft=false", calls[-1])
+        self.assertEqual(calls[-3][1:3], ["release", "view"])
+        self.assertEqual(calls[-2][1:3], ["release", "edit"])
+        self.assertIn("--draft=false", calls[-2])
+        self.assertEqual(calls[-1][1:3], ["release", "view"])
+        self.assertIn("tagName,isDraft,isPrerelease,url", calls[-1])
 
     def test_invalid_upload_and_existing_release_are_not_published(self):
         for calls in [self.exercise(True, invalid_assets=True), self.exercise(True, existing=True)]:
