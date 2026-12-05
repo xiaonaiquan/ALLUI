@@ -1,0 +1,11 @@
+{
+  "version": "v0.1.0-preview.1",
+  "repository": "xiaonaiquan/ALLUI",
+  "platform": "windows-x64",
+  "variant": "full-runtime-with-native-views",
+  "abi_version": 1,
+  "chromium_version": "142.0.7394.0",
+  "source_repository": "https://github.com/xiaonaiquan/radium2",
+  "source_commit": "a54703cbbc09528e17cf5d2d516c348e49b20c14",
+  "production_security_release": false
+}

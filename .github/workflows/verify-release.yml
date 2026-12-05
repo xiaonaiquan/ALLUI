@@ -1,0 +1,48 @@
+name: Release verification
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Published release tag
+        required: true
+        default: v0.1.0-preview.1
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Download pinned release and verify every file
+        env:
+          SDK_VERSION: ${{ github.event.release.tag_name || inputs.version }}
+        shell: pwsh
+        run: |
+          python tools/sdk.py download --version "$env:SDK_VERSION" --destination "$env:RUNNER_TEMP/ALLUI-SDK"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/sdk.py verify --sdk "$env:RUNNER_TEMP/ALLUI-SDK"
+      - name: Build both standalone examples
+        shell: pwsh
+        run: |
+          foreach ($name in @('views', 'embed')) {
+            cmake -S "$env:RUNNER_TEMP/ALLUI-SDK/samples/${name}_demo" -B "build-$name" -G "Visual Studio 17 2022" -A x64 "-DRadiumBinary_DIR=$env:RUNNER_TEMP/ALLUI-SDK/cmake"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            cmake --build "build-$name" --config Release
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Run non-GUI ABI and argument tests
+        shell: pwsh
+        run: |
+          ctest --test-dir build-views -C Release --output-on-failure -R '^views_c_abi$'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ctest --test-dir build-embed -C Release --output-on-failure -R 'embed_c_abi|embed_client_arguments|embed_child_requires_runtime'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-verification-logs
+          path: build-*/Testing/Temporary/*.log

@@ -1,0 +1,15 @@
+dist/
+build/
+build-*/
+sdk/
+profiles/
+__pycache__/
+*.pyc
+*.zip
+*.7z
+*.dll
+*.exe
+*.lib
+*.pdb
+*.log
+.vs/
