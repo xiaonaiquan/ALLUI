@@ -24,6 +24,9 @@ class SDKTest(unittest.TestCase):
         (repo / "README.md").write_text("Offline overview", encoding="utf-8")
         (repo / "docs").mkdir()
         (repo / "docs/guide.md").write_text("Development guide", encoding="utf-8")
+        (repo / "docs/images").mkdir()
+        (repo / "docs/images/native.jpg").write_bytes(b"jpeg-fixture")
+        (repo / "docs/images/native.png").write_bytes(b"png-fixture")
         (repo / "include").mkdir()
         (repo / "include/radium_views.h").write_text("C header", encoding="utf-8")
         names = ["runtime/radium.dll", "runtime/icudtl.dat", "lib/radium_embed_sandbox.lib",
@@ -51,6 +54,10 @@ class SDKTest(unittest.TestCase):
                 sdk.install(root / "installed", "v0.1.0-preview.1", first, checksum)
                 result = sdk.verify_directory(root / "installed")
                 self.assertIn("docs/guide.md", result["files"])
+                self.assertIn("docs/images/native.jpg", result["files"])
+                self.assertIn("docs/images/native.png", result["files"])
+                self.assertEqual((root / "installed/docs/images/native.jpg").read_bytes(), b"jpeg-fixture")
+                self.assertEqual((root / "installed/docs/images/native.png").read_bytes(), b"png-fixture")
                 self.assertIn("release-info.json", result["files"])
                 self.assertEqual((root / "installed/runtime/radium.dll").read_bytes(), b"fixture data")
                 with self.assertRaisesRegex(ValueError, "overwrite"):

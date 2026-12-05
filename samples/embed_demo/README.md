@@ -4,6 +4,16 @@
 WebView 位于当前 EXE 的 HWND 下，宿主保留自己的窗口和消息循环；不是源码 GN provider，
 也不是把业务 DLL 加载到另一个 radium.exe 的模式。
 
+## 运行截图
+
+公开开发包编译的 Win32 示例，点击 Run JS 后网页计数和窗口标题同步变化。
+此图展示 WebView，顶部 Reload / Run JS 是宿主的 Win32 按钮；原生 Chromium 控件
+另见 [views_demo](../views_demo/README.md)。
+
+![WebView 的 Native JS count: 1 与宿主 JS: 1 标题](../../docs/images/webview-js.jpg)
+
+## 编译运行
+
 ```powershell
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DRadiumBinary_DIR="D:/ALLUI-SDK/cmake"
 cmake --build build --config Release

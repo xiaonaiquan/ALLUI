@@ -4,6 +4,22 @@
 宿主只负责系统标题栏、客户区尺寸和消息循环；所有示例控件均通过 `radium_views.h` 创建。
 只需二进制开发包、VS 2022 C++ 和 CMake，不需要 Chromium 源码或 GN。
 
+## 运行截图
+
+来自 `v0.1.0-preview.1` 公开包的实际运行窗口。
+
+Controls 页包含原生输入、checkbox、combobox、slider、progress 和按钮：
+
+![原生控件示例的 Controls 页](../../docs/images/views-controls.jpg)
+
+展开 Environment 的原生下拉菜单：
+
+![Chromium Views Combobox 菜单](../../docs/images/views-combobox.jpg)
+
+Collection 页动态新增第 17 项并滚动到底部：
+
+![Collection 页的原生滚动列表](../../docs/images/views-collection.jpg)
+
 ## 编译运行
 
 把本目录复制到自己的项目位置，使用包含 Views 接口的新开发包：

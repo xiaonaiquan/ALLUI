@@ -8,6 +8,36 @@ Chromium Views 原生控件或嵌入 WebView。应用开发者不需要下载或
 其中 `radium.dll` 约 179.9 MiB。Chromium 142 基线尚未升级到受维护版本，不能当作
 已完成安全维护的生产发行。纯 Views 轻量版和跨平台二进制属于后续阶段。
 
+## 示例截图
+
+以下为 `v0.1.0-preview.1` 公开开发包编译运行的实际窗口，不是设计图。
+窗口标题沿用底层 Radium 名称；截图来源和范围见[截图记录](docs/images/README.md)。
+
+### 原生控件
+
+`samples/views_demo` 的 Controls 页：输入框、复选框、下拉框、滑块、进度条和按钮均为 Chromium Views。
+
+![原生 Views 控件页：文本输入、复选框、下拉框、滑块和进度条](docs/images/views-controls.jpg)
+
+### 原生下拉菜单
+
+展开 Environment 选择框，显示实际 Chromium 菜单，不使用 HTML 模拟。
+
+![Chromium Combobox 展开的 Development、Staging、Production 菜单](docs/images/views-combobox.jpg)
+
+### 动态列表与滚动
+
+Collection 页新增第 17 项后滚动到底部，展示原生布局、复选框和滚动容器。
+
+![原生列表滚动到底部，显示 Item 10 至 Item 17 与 Items: 17 状态](docs/images/views-collection.jpg)
+
+### WebView 与 JavaScript
+
+`samples/embed_demo` 点击 Run JS 后，网页出现 `Native JS count: 1`，宿主标题同步显示 `JS: 1`。
+这里的网页属于 WebView 示例；上面的原生控件界面不是网页。当前两个示例仍共用完整 Runtime。
+
+![Win32 宿主内嵌 WebView，Run JS 更新网页计数和原生标题](docs/images/webview-js.jpg)
+
 ## 下载开发包
 
 - [版本与更新记录](https://github.com/xiaonaiquan/ALLUI/releases)

@@ -61,6 +61,10 @@ ctest --test-dir build-views -C Release --output-on-failure
 Controls 页测试输入、Apply/Reset、启用切换、下拉菜单、滑块和进度条联动。
 Collection 页测试动态新增/删除和滚动。客户区全部使用 Chromium Views，不是网页。
 
+![原生控件示例实际运行效果](images/views-controls.jpg)
+
+更多状态见 [原生示例截图](../samples/views_demo/README.md#运行截图)。
+
 ## 4. WebView 示例
 
 ```powershell
@@ -72,6 +76,8 @@ ctest --test-dir build-webview -C Release --output-on-failure
 
 默认离线网页不需要外网；Run JS 更新网页和窗口标题，Reload 重置页面。
 可加 `--url https://example.com/`。Qt 示例默认关闭，本版不要求也不宣称已验证 Qt。
+
+![点击 Run JS 后的 WebView 和宿主标题](images/webview-js.jpg)
 
 ## 5. 接入自己的应用
 

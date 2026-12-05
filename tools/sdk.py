@@ -164,7 +164,8 @@ def pack(sdk, output, tag):
     sources = all_files(sdk)
     if {"ALLUI-README.md", "release-info.json", "sdk-release.json", "package-manifest.json"} & set(sources):
         raise ValueError("Upstream SDK collides with reserved release metadata paths")
-    for directory, pattern in (("docs", "*.md"), ("tools", "*.py"), ("tests", "*.py")):
+    for directory, pattern in (("docs", "*.md"), ("docs", "*.jpg"), ("docs", "*.png"),
+                               ("tools", "*.py"), ("tests", "*.py")):
         for path in (ROOT / directory).rglob(pattern):
             if path.is_symlink():
                 raise ValueError("Release source link is not allowed")
