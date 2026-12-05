@@ -33,7 +33,8 @@ python tools/sdk.py download --version v0.1.0-preview.1 --destination D:\ALLUI-S
 ## 编译并运行第一个示例
 
 安装 VS 2022 的 C++ 桌面开发组件、Windows SDK 和 CMake；使用 x64 Release 配置。
-普通应用开发只编译示例 EXE，不编译引擎：
+普通应用开发只编译示例 EXE，不编译引擎。以下在本仓库根目录执行；只有开发包时，
+先把示例复制到自己的项目目录，不在 SDK 安装目录生成构建产物：
 
 ```powershell
 cmake -S samples/views_demo -B build-views -G "Visual Studio 17 2022" -A x64 -DRadiumBinary_DIR=D:/ALLUI-SDK/cmake

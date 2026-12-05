@@ -7,6 +7,10 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
+
+# Keep a downloaded SDK immutable when importing its companion tool.
+sys.dont_write_bytecode = True
 
 import sdk
 

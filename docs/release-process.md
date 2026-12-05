@@ -34,7 +34,7 @@ python3 radium/sdk/binary/tools/package.py --runtime out/YourOutput --sandbox-li
 在 ALLUI 根目录执行；`--output` 选新目录，脚本拒绝覆盖已有附件：
 
 ```powershell
-python -m unittest discover -s tests -v
+python -B -m unittest discover -s tests -v
 python tools/sdk.py pack --sdk D:\RadiumBinarySDK-Views-v1 --output dist --version v0.1.0-preview.1
 python tools/sdk.py download --version v0.1.0-preview.1 --archive dist/ALLUI-SDK-v0.1.0-preview.1-windows-x64.zip --checksum dist/ALLUI-SDK-v0.1.0-preview.1-windows-x64.zip.sha256 --destination D:\ALLUI-LocalCheck
 python tools/sdk.py verify --sdk D:\ALLUI-LocalCheck

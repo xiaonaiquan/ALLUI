@@ -41,9 +41,15 @@ python tools/sdk.py verify --sdk D:\ALLUI-SDK
 解压后应直接出现 `D:\ALLUI-SDK\include`、`lib`、`client`、`cmake`、`runtime`、`samples`、
 `licenses` 和 `release-info.json`，无需把源码 checkout 复制进去。
 
+包内也附带 `tools/` 与工具测试。如需直接在已安装 SDK 中运行 Python 工具测试，使用
+`python -B -m unittest discover -s tests -v`，避免生成未列入完整性清单的 `__pycache__`。
+构建、测试产物和 Profile 应放在 SDK 之外；`verify` 会拒绝未列入清单的额外文件。
+
 ## 3. 原生控件示例
 
-在仓库根目录，或下载包根目录执行相同命令：
+以下命令在 ALLUI 仓库根目录执行，仓库与 SDK 安装目录分开。
+如果只下载了开发包，先把 `samples/views_demo` 复制到自己的项目目录，再将 `-S` 改为该目录。
+不要直接在 SDK 安装目录生成 build，以免完整性检查发现额外文件。
 
 ```powershell
 cmake -S samples/views_demo -B build-views -G "Visual Studio 17 2022" -A x64 -DRadiumBinary_DIR=D:/ALLUI-SDK/cmake
